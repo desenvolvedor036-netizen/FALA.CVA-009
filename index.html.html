@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fala Curiúva | Portal de Notícias</title>
+<style>
+:root{--primary:#0b5ed7;--dark:#10233f;--light:#f4f7fb;--text:#172033;--muted:#687386;--white:#fff;--danger:#d9363e}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text)}
+header{background:linear-gradient(135deg,#0b5ed7,#083b87);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0002}
+.top{max-width:1200px;margin:auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:30px;font-weight:900;letter-spacing:-1px}.logo span{color:#ffd43b}
+nav{display:flex;gap:8px;flex-wrap:wrap}.navbtn{border:0;background:#ffffff18;color:#fff;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:bold}.navbtn:hover{background:#ffffff30}
+.container{max-width:1200px;margin:auto;padding:24px 20px}
+.hero{background:#fff;border-radius:16px;padding:28px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;box-shadow:0 5px 20px #16213d12;margin-bottom:24px}
+.hero h1{font-size:42px;margin:0 0 12px}.hero p{color:var(--muted);font-size:18px;line-height:1.6}.badge{display:inline-block;background:#e8f1ff;color:var(--primary);font-weight:bold;padding:7px 11px;border-radius:20px;margin-bottom:10px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:center}.quick a{padding:18px;background:#f0f5fc;border-radius:12px;text-decoration:none;color:var(--dark);font-weight:800;border:1px solid #dbe5f3}.quick a:hover{border-color:var(--primary);transform:translateY(-2px)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}.section-title h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px #16213d12}.card img{width:100%;height:190px;object-fit:cover;background:#dce6f4}.card-body{padding:18px}.category{font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase}.card h3{margin:8px 0;font-size:20px}.card p{color:var(--muted);line-height:1.5;margin-bottom:0}
+.empty{background:#fff;border:2px dashed #d7dfeb;border-radius:14px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+.admin{display:none;background:#fff;border-radius:16px;padding:25px;box-shadow:0 5px 20px #16213d12}.admin.active{display:block}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}label{font-weight:bold;display:block;margin-bottom:7px}input,textarea,select{width:100%;padding:12px;border:1px solid #ccd5e3;border-radius:9px;font:inherit}textarea{min-height:120px;resize:vertical}
+button.primary{background:var(--primary);color:#fff;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}button.secondary{background:#e9eef5;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}.danger{background:var(--danger)!important;color:#fff}
+.preview{display:flex;gap:15px;align-items:center;margin-top:15px}.preview img{width:130px;height:80px;object-fit:cover;border-radius:8px}
+.admin-list{margin-top:25px;display:grid;gap:10px}.admin-item{border:1px solid #dbe2ed;border-radius:10px;padding:14px;display:flex;justify-content:space-between;gap:15px;align-items:center}
+footer{margin-top:40px;background:#10233f;color:#fff;padding:30px 20px}.footer-in{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#bcd8ff;text-decoration:none}
+.notice{padding:12px;border-radius:9px;background:#e9f7ef;color:#176b3a;margin-bottom:15px;display:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.quick{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.hero h1{font-size:32px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">Fala <span>Curiúva</span></div>
+  <nav>
+   <button class="navbtn" onclick="showHome()">Início</button>
+   <button class="navbtn" onclick="showAdmin()">Painel Administrador</button>
+  </nav>
+ </div>
+</header>
+
+<main class="container">
+<section id="home">
+ <div class="hero">
+  <div>
+   <div class="badge">PORTAL DE NOTÍCIAS</div>
+   <h1>Fala Curiúva</h1>
+   <p>Notícias, informação e acontecimentos de Curiúva e região em um só lugar.</p>
+  </div>
+  <div class="quick">
+   <a href="https://g1.globo.com/" target="_blank" rel="noopener">📰 G1 / Globo</a>
+   <a href="https://ge.globo.com/" target="_blank" rel="noopener">⚽ Globo Esporte</a>
+   <a href="https://www.uol.com.br/" target="_blank" rel="noopener">🌐 UOL</a>
+  </div>
+ </div>
+
+ <div class="section-title"><h2>Últimas notícias</h2></div>
+ <div id="newsGrid" class="grid"></div>
+</section>
+
+<section id="admin" class="admin">
+ <div class="section-title"><h2>Painel do Administrador</h2><button class="secondary" onclick="showHome()">Voltar ao portal</button></div>
+ <div id="notice" class="notice"></div>
+ <form id="newsForm">
+  <div class="form-grid">
+   <div><label for="title">Título da notícia</label><input id="title" required maxlength="120" placeholder="Digite o título"></div>
+   <div><label for="category">Categoria</label><select id="category"><option>Notícias</option><option>Curiúva</option><option>Região</option><option>Política</option><option>Esportes</option><option>Economia</option><option>Serviços</option></select></div>
+   <div class="full"><label for="summary">Resumo</label><textarea id="summary" required maxlength="300" placeholder="Escreva um resumo da notícia"></textarea></div>
+   <div><label for="photo">Importar foto</label><input id="photo" type="file" accept="image/*"></div>
+   <div><label for="date">Data</label><input id="date" type="date"></div>
+   <div class="full"><label for="link">Link externo da notícia (opcional)</label><input id="link" type="url" placeholder="https://..."></div>
+  </div>
+  <div id="preview" class="preview"></div>
+  <br>
+  <button class="primary" type="submit">➕ Publicar notícia</button>
+  <button class="secondary" type="button" onclick="newsForm.reset();clearPreview()">Limpar</button>
+ </form>
+ <div class="section-title"><h2>Notícias publicadas</h2></div>
+ <div id="adminList" class="admin-list"></div>
+</section>
+</main>
+
+<footer>
+ <div class="footer-in">
+  <div><strong>Fala Curiúva</strong><br>Portal de notícias e informação.</div>
+  <div>
+   <strong>Principais portais</strong><br>
+   <a href="https://g1.globo.com/" target="_blank">G1</a> ·
+   <a href="https://ge.globo.com/" target="_blank">Globo Esporte</a> ·
+   <a href="https://www.uol.com.br/" target="_blank">UOL</a>
+  </div>
+ </div>
+</footer>
+
+<script>
+const KEY="fala_curiuva_noticias_v1";
+let news=JSON.parse(localStorage.getItem(KEY)||"[]");
+const $=id=>document.getElementById(id);
+
+function save(){localStorage.setItem(KEY,JSON.stringify(news));}
+function showHome(){$("home").style.display="block";$("admin").classList.remove("active");window.scrollTo({top:0,behavior:"smooth"});render();}
+function showAdmin(){$("home").style.display="none";$("admin").classList.add("active");renderAdmin();window.scrollTo({top:0,behavior:"smooth"});}
+
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+function render(){
+ const grid=$("newsGrid");
+ if(!news.length){grid.innerHTML='<div class="empty">Nenhuma notícia publicada ainda.<br>Entre no Painel Administrador para publicar a primeira.</div>';return;}
+ grid.innerHTML=news.map(n=>`
+ <article class="card">
+  ${n.photo?`<img src="${n.photo}" alt="${escapeHtml(n.title)}">`:"<div style='height:190px;background:#dce6f4;display:grid;place-items:center;font-size:45px'>📰</div>"}
+  <div class="card-body">
+   <div class="category">${escapeHtml(n.category)}</div>
+   <h3>${escapeHtml(n.title)}</h3>
+   <p>${escapeHtml(n.summary)}</p>
+   <small>${escapeHtml(n.date||"")}</small>
+   ${n.link?`<p><a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">Ler notícia completa →</a></p>`:""}
+  </div>
+ </article>`).join("");
+}
+function renderAdmin(){
+ const list=$("adminList");
+ if(!news.length){list.innerHTML='<div class="empty">Nenhuma notícia publicada.</div>';return;}
+ list.innerHTML=news.map((n,i)=>`<div class="admin-item"><div><strong>${escapeHtml(n.title)}</strong><br><small>${escapeHtml(n.category)} · ${escapeHtml(n.date||"")}</small></div><button class="secondary danger" onclick="deleteNews(${i})">Excluir</button></div>`).join("");
+}
+function deleteNews(i){if(confirm("Excluir esta notícia?")){news.splice(i,1);save();render();renderAdmin();}}
+function clearPreview(){$("preview").innerHTML="";}
+$("photo").addEventListener("change",e=>{
+ const file=e.target.files[0]; if(!file){clearPreview();return;}
+ if(file.size>2*1024*1024){alert("Escolha uma foto de até 2 MB.");e.target.value="";return;}
+ const reader=new FileReader();reader.onload=()=>{$("preview").innerHTML=`<img src="${reader.result}" alt="Prévia"><span>${escapeHtml(file.name)}</span>`;};reader.readAsDataURL(file);
+});
+$("newsForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const file=$("photo").files[0];
+ const publish=data=>{
+  news.unshift({title:$("title").value.trim(),category:$("category").value,summary:$("summary").value.trim(),photo:data||"",date:$("date").value||new Date().toLocaleDateString("pt-BR"),link:$("link").value.trim()});
+  save();e.target.reset();clearPreview();render();renderAdmin();
+  $("notice").textContent="Notícia publicada com sucesso!";$("notice").style.display="block";
+ };
+ if(file){const r=new FileReader();r.onload=()=>publish(r.result);r.readAsDataURL(file);}else publish("");
+});
+$("date").value=new Date().toISOString().slice(0,10);
+render();
+</script>
+</body>
+</html>
